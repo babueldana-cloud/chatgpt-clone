@@ -9,7 +9,7 @@ import { errorHandler } from './src/middleware/error-handler.js';
 const app = express();
 
 app.use(cors({
-    origin: 'http://localhost:5173'
+    origin: process.env.FRONTEND_URL || 'http://localhost:5173'
 }));
 
 app.use(express.json());
@@ -23,9 +23,11 @@ async function startServer() {
         const connection = await db.getConnection();
         connection.release();
 
-        app.listen(3777, () => {
-            console.log('Server is running on http://localhost:3777');
-        });
+       const PORT = process.env.PORT || 3777;
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
     } catch (error) {
         console.error('Error starting server:', error);
     }
