@@ -15,7 +15,6 @@ app.use(cors({
 app.use(express.json());
 app.use('/api', mainRouter);
 
-// Final middleware for error handling
 app.use(errorHandler);
 
 async function startServer() {
@@ -23,11 +22,11 @@ async function startServer() {
         const connection = await db.getConnection();
         connection.release();
 
-       const PORT = process.env.PORT || 3777;
+        const PORT = process.env.PORT || 3777;
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+        app.listen(PORT, () => {
+            console.log('Server is running on port ' + PORT);
+        });
     } catch (error) {
         console.error('Error starting server:', error);
     }
