@@ -5,6 +5,8 @@ import MessageList from "./components/MessageList/MessageList.jsx";
 import ChatInput from "./components/ChatInput/ChatInput.jsx";
 import axios from "axios";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3777";
+
 function App() {
   const [conversations, setConversations] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -13,7 +15,7 @@ function App() {
   async function fetchConversations() {
     try {
       const response = await axios.get(
-        "http://localhost:3777/api/chat/conversations",
+        `${API_URL}/api/chat/conversations`,
       );
 
       console.log(response.data.data);
@@ -40,7 +42,7 @@ function App() {
       setIsLoading(true);
 
       const response = await axios.post(
-        "http://localhost:3777/api/chat/conversations",
+        `${API_URL}/api/chat/conversations`,
         {
           question: question.trim(),
         },
